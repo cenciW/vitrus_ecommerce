@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname:
-          "fsc-projects-static.s3.us-east-1.amazonaws.com/BEWEAR/products",
+        hostname: "fsc-projects-static.s3.us-east-1.amazonaws.com",
       },
     ],
   },
