@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import CategorySelector from "@/components/common/category-selector";
 import Header from "@/components/common/header";
 import ProductList from "@/components/common/product-list";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,8 @@ const Home = async () => {
     },
   });
   console.log(products);
+
+  const categories = await db.query.categoryTable.findMany({});
 
   return (
     <>
@@ -30,6 +33,10 @@ const Home = async () => {
       </div>
 
       <ProductList products={products} title="Mais vendidos"></ProductList>
+
+      <div className="px-5">
+        <CategorySelector categories={categories}></CategorySelector>
+      </div>
 
       <div className="space-y-6">
         <div className="px-5">
