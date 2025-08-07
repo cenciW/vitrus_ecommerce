@@ -1,3 +1,5 @@
+"use client";
+
 import { ShoppingBasketIcon } from "lucide-react";
 
 import { Button } from "../ui/button";
@@ -7,12 +9,11 @@ export const Cart = () => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <SheetContent>
-          <Button variant="outline" size="icon">
-            <ShoppingBasketIcon />
-          </Button>
-        </SheetContent>
+        <Button variant="outline" size="icon">
+          <ShoppingBasketIcon />
+        </Button>
       </SheetTrigger>
+      <SheetContent></SheetContent>
     </Sheet>
   );
 };
