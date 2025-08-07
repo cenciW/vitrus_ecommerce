@@ -5,8 +5,11 @@ import { ShoppingBasketIcon } from "lucide-react";
 import Image from "next/image";
 
 import { getCart } from "@/actions/get-cart";
+import { formatCentsToBRL } from "@/helpers/money";
 
 import { Button } from "../ui/button";
+import { ScrollArea } from "../ui/scroll-area";
+import { Separator } from "../ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -32,20 +35,53 @@ export const Cart = () => {
         <SheetHeader>
           <SheetTitle>Carrinho</SheetTitle>
         </SheetHeader>
-        <div className="space-y-4 px-5">
-          {cartIsPending && <div>Carregando...</div>}
-          {cart?.items.map((item) => (
-            <CartItem
-              key={item.id}
-              id={item.id}
-              productName={item.productVariant.product.name}
-              productVariantName={item.productVariant.name}
-              productVariantImageUrl={"/banner01.png"}
-              productVariantPriceInCents={item.productVariant.priceInCents}
-              quantity={0}
-            ></CartItem>
-          ))}
+        {/* <div className="space-y-4 px-5"> */}
+        <div className="flex h-full flex-col px-5 pb-5">
+          <div className="max-h flex h-full flex-col overflow-hidden">
+            <ScrollArea className="h-full">
+              <div className="flex h-full flex-col gap-8">
+                {cart?.items.map((item) => (
+                  <CartItem
+                    key={item.id}
+                    id={item.id}
+                    productName={item.productVariant.product.name}
+                    productVariantName={item.productVariant.name}
+                    productVariantImageUrl={"/banner01.png"}
+                    productVariantPriceInCents={
+                      item.productVariant.priceInCents
+                    }
+                    quantity={0}
+                  ></CartItem>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
+          {cart?.items && (
+            <div className="flex flex-col gap-4">
+              <Separator />
+              <div className="flex items-center justify-between text-xs">
+                <p>Subtotal</p>
+                <p>{formatCentsToBRL(cart?.totalPriceInCents ?? 0)}</p>
+              </div>
+
+              <Separator />
+              <div className="flex items-center justify-between text-xs">
+                <p>Entrega</p>
+                <p>GRÁTIS</p>
+              </div>
+
+              <Separator />
+              <div className="flex items-center justify-between text-xs">
+                <p>Total</p>
+                <p>{formatCentsToBRL(cart?.totalPriceInCents ?? 0)}</p>
+              </div>
+
+              <Button className="mt-5 rounded-full">Finalizar compra</Button>
+            </div>
+          )}
         </div>
+        {/* {cartIsPending && <div>Carregando...</div>} */}
+        {/* </div> */}
       </SheetContent>
     </Sheet>
   );
