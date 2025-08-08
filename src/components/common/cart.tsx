@@ -50,7 +50,7 @@ export const Cart = () => {
                     productVariantPriceInCents={
                       item.productVariant.priceInCents
                     }
-                    quantity={0}
+                    quantity={item.quantity}
                   ></CartItem>
                 ))}
               </div>

@@ -32,16 +32,17 @@ export const removeProductFromCart = async (data: z.infer<typeof removeProductFr
     },
   });
 
-  const cartDoesNotBelongToUser = cartItem?.cart.userId !== session.user.id;
+  //se existir quero remover a quantidade
+  if(!cartItem){
+    throw new Error("Cart item not found in cart");
+  }
+  
+  const cartDoesNotBelongToUser = cartItem.cart.userId !== session.user.id;
   
   if(cartDoesNotBelongToUser){
     throw new Error("Unauthorized");
   }
 
-  //se existir quero remover a quantidade
-  if(!cartItem){
-    throw new Error("Cart item not found in cart");
-  }
 
   await db
     .delete(cartItemTable)
