@@ -19,13 +19,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useCreateShippingAddress } from "@/hooks/mutations/use-create-address";
 
 const formSchema = z.object({
   email: z.email("Email inválido"),
   fullName: z.string().min(1, "Nome completo é obrigatório"),
-  cpf: z.string().min(14, "CPF inválido"),
+  cpf: z.string().regex(/^\d{11}$/, "CPF inválido"),
   phone: z.string().min(1, "Celular é obrigatório"),
-  zipCode: z.string().min(1, "CEP é obrigatório"),
+  cep: z.string().min(1, "CEP é obrigatório"),
   address: z.string().min(1, "Endereço é obrigatório"),
   number: z.string().min(1, "Número é obrigatório"),
   complement: z.string().optional(),
@@ -46,7 +47,7 @@ const Addresses = () => {
       fullName: "",
       cpf: "",
       phone: "",
-      zipCode: "",
+      cep: "",
       address: "",
       number: "",
       complement: "",
@@ -56,8 +57,14 @@ const Addresses = () => {
     },
   });
 
+  const { mutate: createAddress, isPending } = useCreateShippingAddress();
+
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    createAddress(data, {
+      onSuccess: () => {
+        form.reset();
+      },
+    });
   };
 
   return (
@@ -125,7 +132,9 @@ const Addresses = () => {
                         format="###.###.###-##"
                         mask="_"
                         value={field.value}
-                        onValueChange={(values) => field.onChange(values.value)}
+                        onValueChange={(values) =>
+                          field.onChange(values.value.replace(/\D/g, ""))
+                        }
                         onBlur={field.onBlur}
                         name={field.name}
                         placeholder="Digite seu CPF"
@@ -161,7 +170,7 @@ const Addresses = () => {
 
               <FormField
                 control={form.control}
-                name="zipCode"
+                name="cep"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>CEP</FormLabel>
@@ -269,8 +278,8 @@ const Addresses = () => {
                 )}
               />
 
-              <Button type="submit" className="w-full">
-                Salvar endereço
+              <Button type="submit" disabled={isPending} className="w-full">
+                {isPending ? "Salvando..." : "Salvar endereço"}
               </Button>
             </form>
           </Form>
